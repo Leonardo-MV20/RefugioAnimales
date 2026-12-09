@@ -18,6 +18,8 @@ namespace RefugioAnimal.Infrastructure.Data
 
         public DbSet<SolicitudAdopcion> SolicitudesAdopcion { get; set; }
 
+        public DbSet<Donacion> Donaciones { get; set; }
+
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             modelBuilder.Entity<HistorialCuidado>()
@@ -42,6 +44,15 @@ namespace RefugioAnimal.Infrastructure.Data
                 .HasRequired(s => s.Mascota)
                 .WithMany(m => m.SolicitudesAdopcion)
                 .HasForeignKey(s => s.MascotaId)
+                .WillCascadeOnDelete(false);
+
+            modelBuilder.Entity<Donacion>()
+                .ToTable("Donaciones");
+
+            modelBuilder.Entity<Donacion>()
+                .HasOptional(d => d.Adoptante)
+                .WithMany()
+                .HasForeignKey(d => d.AdoptanteId)
                 .WillCascadeOnDelete(false);
 
             base.OnModelCreating(modelBuilder);

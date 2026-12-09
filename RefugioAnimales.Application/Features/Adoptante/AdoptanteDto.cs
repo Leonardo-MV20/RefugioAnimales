@@ -5,6 +5,7 @@ namespace RefugioAnimal.Application.Features.Adoptante
     public class AdoptanteDto
     {
         public Guid Id { get; set; }
+        public string ApplicationUserId { get; set; }
         public string NombreCompleto { get; set; }
         public string Identificacion { get; set; }
         public string Telefono { get; set; }

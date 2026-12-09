@@ -54,28 +54,13 @@
 <div class="mb-3">
     @Html.LabelFor(m => m.Estado, new { @class = "form-label" })
 
-    @Html.DropDownListFor(
+    @Html.TextBoxFor(
         m => m.Estado,
-        new List<SelectListItem>
+        new
         {
-            new SelectListItem
-            {
-                Text = "Pendiente",
-                Value = "Pendiente"
-            },
-            new SelectListItem
-            {
-                Text = "Aprobada",
-                Value = "Aprobada"
-            },
-            new SelectListItem
-            {
-                Text = "Rechazada",
-                Value = "Rechazada"
-            }
-        },
-        "-- Seleccione el estado --",
-        new { @class = "form-select" })
+            @class = "form-control",
+            @readonly = "readonly"
+        })
 
     @Html.ValidationMessageFor(
         m => m.Estado,

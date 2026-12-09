@@ -1,0 +1,136 @@
+﻿@using System.Collections.Generic
+@using System.Web.Mvc
+
+@model RefugioAnimal.Web.ViewModels.Donacion.DonacionFormModelBase
+
+<div class="mb-3">
+    @Html.LabelFor(
+            m => m.AdoptanteId,
+            new { @class = "form-label" })
+
+    @Html.DropDownListFor(
+            m => m.AdoptanteId,
+            Model.AdoptanteOptions,
+            "-- Sin adoptante registrado --",
+            new { @class = "form-select" })
+
+    @Html.ValidationMessageFor(
+            m => m.AdoptanteId,
+            "",
+            new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(
+            m => m.Fecha,
+            new { @class = "form-label" })
+
+    @Html.TextBoxFor(
+            m => m.Fecha,
+            "{0:yyyy-MM-dd}",
+            new
+            {
+                @class = "form-control",
+                type = "date"
+            })
+
+    @Html.ValidationMessageFor(
+            m => m.Fecha,
+            "",
+            new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(
+            m => m.Tipo,
+            new { @class = "form-label" })
+
+    @Html.DropDownListFor(
+            m => m.Tipo,
+            new List<SelectListItem>
+            {
+            new SelectListItem
+            {
+                Text = "Monetaria",
+                Value = "Monetaria"
+            },
+            new SelectListItem
+            {
+                Text = "En especie",
+                Value = "En especie"
+            }
+                    },
+            "-- Seleccione el tipo --",
+            new { @class = "form-select" })
+
+    @Html.ValidationMessageFor(
+            m => m.Tipo,
+            "",
+            new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(
+            m => m.Monto,
+            new { @class = "form-label" })
+
+    @Html.TextBoxFor(
+            m => m.Monto,
+            "{0:0.##}",
+            new
+            {
+                @class = "form-control",
+                data_val = "false"
+            })
+
+    <small class="text-muted">
+        Ingrese el monto en colones si la donación es monetaria.
+    </small>
+
+    @Html.ValidationMessageFor(
+            m => m.Monto,
+            "",
+            new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(
+            m => m.Descripcion,
+            new { @class = "form-label" })
+
+    @Html.TextAreaFor(
+            m => m.Descripcion,
+            new
+            {
+                @class = "form-control",
+                rows = "4"
+            })
+
+    <small class="text-muted">
+        Si la donación es en especie, indique los artículos recibidos.
+    </small>
+
+    @Html.ValidationMessageFor(
+            m => m.Descripcion,
+            "",
+            new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(
+            m => m.Observaciones,
+            new { @class = "form-label" })
+
+    @Html.TextAreaFor(
+            m => m.Observaciones,
+            new
+            {
+                @class = "form-control",
+                rows = "3"
+            })
+
+    @Html.ValidationMessageFor(
+            m => m.Observaciones,
+            "",
+            new { @class = "text-danger" })
+</div>

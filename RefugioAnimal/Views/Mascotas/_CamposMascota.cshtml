@@ -48,7 +48,19 @@
 <div class="row">
     <div class="col-md-6 mb-3">
         @Html.LabelFor(m => m.Estado, new { @class = "form-label" })
-        @Html.TextBoxFor(m => m.Estado, new { @class = "form-control", maxlength = 30, autocomplete = "off" })
+
+        @Html.DropDownListFor(
+            m => m.Estado,
+            new List<SelectListItem>
+            {
+                new SelectListItem { Text = "Disponible", Value = "Disponible" },
+                new SelectListItem { Text = "En tratamiento", Value = "En tratamiento" },
+                new SelectListItem { Text = "En proceso de adopción", Value = "En proceso de adopción" },
+                new SelectListItem { Text = "Adoptada", Value = "Adoptada" }
+            },
+            "-- Seleccione el estado --",
+            new { @class = "form-select" })
+
         @Html.ValidationMessageFor(m => m.Estado)
     </div>
 

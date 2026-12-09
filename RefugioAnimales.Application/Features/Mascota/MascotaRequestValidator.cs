@@ -23,7 +23,12 @@ namespace RefugioAnimal.Application.Features.Mascota
 
             RuleFor(x => x.Estado)
                 .NotEmpty().WithMessage("El estado es obligatorio.")
-                .MaximumLength(30).WithMessage("El estado admite hasta 30 caracteres.");
+                .MaximumLength(30).WithMessage("El estado admite hasta 30 caracteres.")
+                .Must(estado => estado == "Disponible" ||
+                                estado == "En tratamiento" ||
+                                estado == "En proceso de adopción" ||
+                                estado == "Adoptada")
+                .WithMessage("Debe seleccionar un estado válido.");
 
             RuleFor(x => x.Descripcion)
                 .MaximumLength(500).WithMessage("La descripción admite hasta 500 caracteres.");

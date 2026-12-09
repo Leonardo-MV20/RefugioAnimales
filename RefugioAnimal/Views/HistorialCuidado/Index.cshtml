@@ -11,7 +11,11 @@
     <hr />
 
     <p>
-        @Html.ActionLink("Registrar Nuevo Cuidado", "Crear", new { mascotaId = ViewBag.MascotaId }, new { @class = "btn btn-primary" })
+        @if (User.IsInRole("Administrador"))
+        {
+            @Html.ActionLink("Registrar Nuevo Cuidado", "Crear", new { mascotaId = ViewBag.MascotaId }, new { @class = "btn btn-primary" })
+        }
+
         @Html.ActionLink("Volver a Mascotas", "Index", "Mascotas", null, new { @class = "btn btn-secondary ms-2" })
     </p>
 

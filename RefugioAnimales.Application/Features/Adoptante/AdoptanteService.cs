@@ -51,6 +51,11 @@ namespace RefugioAnimal.Application.Features.Adoptante
             return await _repository.GetById(id);
         }
 
+        public async Task<AdoptanteDto> GetByUserId(string userId)
+        {
+            return await _repository.GetByUserId(userId);
+        }
+
         public async Task<ValidationResult> Insert(AdoptanteRequest adoptante)
             => await Save(adoptante, false);
 

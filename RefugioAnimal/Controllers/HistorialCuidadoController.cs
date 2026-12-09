@@ -32,6 +32,7 @@ namespace RefugioAnimal.Web.Controllers
         }
 
         // GET: HistorialCuidado/Crear?mascotaId=...
+        [Authorize(Roles = "Administrador")]
         public ActionResult Crear(Guid mascotaId)
         {
             var model = new CrearHistorialCuidadoFormModel { MascotaId = mascotaId };
@@ -39,6 +40,7 @@ namespace RefugioAnimal.Web.Controllers
         }
 
         // POST: HistorialCuidado/Crear
+        [Authorize(Roles = "Administrador")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Crear(CrearHistorialCuidadoFormModel model)

@@ -1,0 +1,80 @@
+﻿@model RefugioAnimal.Web.ViewModels.Donacion.DonacionViewModel
+
+@{
+    ViewBag.Title = "Detalle de la donación";
+}
+
+<h2>Detalle de la donación</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">
+        Adoptante
+    </dt>
+    <dd class="col-sm-9">
+        @Model.Adoptante
+    </dd>
+
+    <dt class="col-sm-3">
+        Fecha
+    </dt>
+    <dd class="col-sm-9">
+        @Model.Fecha.ToString("dd/MM/yyyy")
+    </dd>
+
+    <dt class="col-sm-3">
+        Tipo de donación
+    </dt>
+    <dd class="col-sm-9">
+        @Model.Tipo
+    </dd>
+
+    <dt class="col-sm-3">
+        Monto
+    </dt>
+    <dd class="col-sm-9">
+        @if (Model.Monto.HasValue)
+        {
+            <span>
+                ₡@Model.Monto.Value.ToString("N2")
+            </span>
+        }
+        else
+        {
+            <span>No aplica</span>
+        }
+    </dd>
+
+    <dt class="col-sm-3">
+        Descripción
+    </dt>
+    <dd class="col-sm-9">
+        @Model.Descripcion
+    </dd>
+
+    <dt class="col-sm-3">
+        Observaciones
+    </dt>
+    <dd class="col-sm-9">
+        @Model.Observaciones
+    </dd>
+</dl>
+
+<p>
+    @Html.ActionLink(
+            "Editar",
+            "Editar",
+            new { id = Model.Id },
+            new { @class = "btn btn-warning" })
+
+    @Html.ActionLink(
+            "Eliminar",
+            "Eliminar",
+            new { id = Model.Id },
+            new { @class = "btn btn-danger" })
+
+    @Html.ActionLink(
+            "Volver",
+            "Index",
+            null,
+            new { @class = "btn btn-secondary" })
+</p>

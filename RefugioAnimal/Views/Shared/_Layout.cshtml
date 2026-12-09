@@ -24,11 +24,11 @@
         <div class="container">
 
             @Html.ActionLink(
-                "Refugio de Animales",
-                "Index",
-                "Home",
-                new { area = "" },
-                new { @class = "navbar-brand fw-bold" })
+                     "Refugio de Animales",
+                     "Index",
+                     "Home",
+                     new { area = "" },
+                     new { @class = "navbar-brand fw-bold" })
 
             <button type="button"
                     class="navbar-toggler"
@@ -47,40 +47,62 @@
 
                     <li class="nav-item">
                         @Html.ActionLink(
-                            "Inicio",
-                            "Index",
-                            "Home",
-                            new { area = "" },
-                            new { @class = "nav-link" + activo("Home") })
+                                 "Inicio",
+                                 "Index",
+                                 "Home",
+                                 new { area = "" },
+                                 new { @class = "nav-link" + activo("Home") })
                     </li>
 
                     <li class="nav-item">
                         @Html.ActionLink(
-                            "Mascotas",
-                            "Index",
-                            "Mascotas",
-                            new { area = "" },
-                            new { @class = "nav-link" + activo("Mascotas") })
+                                 "Mascotas",
+                                 "Index",
+                                 "Mascotas",
+                                 new { area = "" },
+                                 new { @class = "nav-link" + activo("Mascotas") })
                     </li>
 
                     @if (User.IsInRole("Administrador"))
                     {
                         <li class="nav-item">
                             @Html.ActionLink(
-                                "Adoptantes",
-                                "Index",
-                                "Adoptantes",
-                                new { area = "" },
-                                new { @class = "nav-link" + activo("Adoptantes") })
+                                     "Adoptantes",
+                                     "Index",
+                                     "Adoptantes",
+                                     new { area = "" },
+                                     new { @class = "nav-link" + activo("Adoptantes") })
                         </li>
 
                         <li class="nav-item">
                             @Html.ActionLink(
-                                "Solicitudes",
-                                "Index",
-                                "SolicitudesAdopcion",
-                                new { area = "" },
-                                new { @class = "nav-link" + activo("SolicitudesAdopcion") })
+                                     "Solicitudes",
+                                     "Index",
+                                     "SolicitudesAdopcion",
+                                     new { area = "" },
+                                     new { @class = "nav-link" + activo("SolicitudesAdopcion") })
+                        </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink(
+                                     "Donaciones",
+                                     "Index",
+                                     "Donaciones",
+                                     new { area = "" },
+                                     new { @class = "nav-link" + activo("Donaciones") })
+                        </li>
+                    }
+
+                    @if (Request.IsAuthenticated &&
+                        !User.IsInRole("Administrador"))
+                    {
+                        <li class="nav-item">
+                            @Html.ActionLink(
+                                     "Mis solicitudes",
+                                     "MisSolicitudes",
+                                     "MiAdopcion",
+                                     new { area = "" },
+                                     new { @class = "nav-link" + activo("MiAdopcion") })
                         </li>
                     }
 
@@ -116,20 +138,20 @@
                     {
                         <li class="nav-item">
                             @Html.ActionLink(
-                                "Crear cuenta",
-                                "Registro",
-                                "Account",
-                                new { area = "" },
-                                new { @class = "nav-link" })
+                                     "Crear cuenta",
+                                     "Registro",
+                                     "Account",
+                                     new { area = "" },
+                                     new { @class = "nav-link" })
                         </li>
 
                         <li class="nav-item">
                             @Html.ActionLink(
-                                "Iniciar sesión",
-                                "Login",
-                                "Account",
-                                new { area = "" },
-                                new { @class = "nav-link" })
+                                     "Iniciar sesión",
+                                     "Login",
+                                     "Account",
+                                     new { area = "" },
+                                     new { @class = "nav-link" })
                         </li>
                     }
 

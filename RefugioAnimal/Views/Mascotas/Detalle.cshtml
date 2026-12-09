@@ -103,6 +103,19 @@
                     new { @class = "btn btn-info" })
             }
 
+            @if (Request.IsAuthenticated &&
+                !User.IsInRole("Administrador") &&
+                Model.Estado == "Disponible" &&
+                Model.EstaActivo)
+            {
+                @Html.ActionLink(
+                    "Solicitar adopción",
+                    "Solicitar",
+                    "MiAdopcion",
+                    new { id = Model.Id },
+                    new { @class = "btn btn-success" })
+            }
+
             @Html.ActionLink(
                 "Volver",
                 "Index",

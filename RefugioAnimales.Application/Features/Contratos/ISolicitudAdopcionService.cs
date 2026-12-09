@@ -11,10 +11,16 @@ namespace RefugioAnimal.Application.Features.SolicitudAdopcion.Contratos
 
         Task<SolicitudAdopcionDto> GetById(Guid id);
 
+        Task<IEnumerable<SolicitudAdopcionDto>> GetByAdoptanteId(Guid adoptanteId);
+
         Task<ValidationResult> Insert(SolicitudAdopcionRequest solicitud);
 
         Task<ValidationResult> Update(SolicitudAdopcionRequest solicitud);
 
         Task<ValidationResult> Delete(Guid id);
+
+        Task<ValidationResult> Aprobar(Guid id);
+
+        Task<ValidationResult> Rechazar(Guid id);
     }
 }

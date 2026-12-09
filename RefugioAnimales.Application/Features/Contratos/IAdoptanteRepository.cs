@@ -12,6 +12,8 @@ namespace RefugioAnimal.Application.Features.Adoptante.Contratos
 
         Task<AdoptanteDto> GetById(Guid id);
 
+        Task<AdoptanteDto> GetByUserId(string userId);
+
         Task Insert(AdoptanteRequest adoptante);
 
         Task Update(AdoptanteRequest adoptante);

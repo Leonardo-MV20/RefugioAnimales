@@ -142,6 +142,14 @@ namespace RefugioAnimal.Web.Controllers
                 return HttpNotFound("La solicitud no existe.");
             }
 
+            if (solicitud.Estado != "Pendiente")
+            {
+                TempData["Error"] =
+                    "Solo se pueden editar solicitudes pendientes.";
+
+                return RedirectToAction("Detalle", new { id = id.Value });
+            }
+
             var model =
                 _mapper.Map<EditarSolicitudAdopcionFormModel>(solicitud);
 
@@ -226,6 +234,14 @@ namespace RefugioAnimal.Web.Controllers
                 return HttpNotFound("La solicitud no existe.");
             }
 
+            if (solicitud.Estado == "Aprobada")
+            {
+                TempData["Error"] =
+                    "No se puede eliminar una solicitud aprobada.";
+
+                return RedirectToAction("Detalle", new { id = id.Value });
+            }
+
             var model =
                 _mapper.Map<SolicitudAdopcionViewModel>(solicitud);
 
@@ -259,6 +275,86 @@ namespace RefugioAnimal.Web.Controllers
                     "Ocurrió un error al eliminar la solicitud.";
 
                 return RedirectToAction("Index");
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> Aprobar(Guid id)
+        {
+            if (id == Guid.Empty)
+            {
+                return new HttpStatusCodeResult(400);
+            }
+
+            if (await _service.GetById(id) == null)
+            {
+                return HttpNotFound("La solicitud no existe.");
+            }
+
+            try
+            {
+                var resultado = await _service.Aprobar(id);
+
+                if (!resultado.IsValid)
+                {
+                    TempData["Error"] =
+                        resultado.Errors[0].ErrorMessage;
+
+                    return RedirectToAction("Detalle", new { id = id });
+                }
+
+                TempData["Exito"] =
+                    "La solicitud fue aprobada correctamente.";
+
+                return RedirectToAction("Detalle", new { id = id });
+            }
+            catch (Exception)
+            {
+                TempData["Error"] =
+                    "Ocurrió un error al aprobar la solicitud.";
+
+                return RedirectToAction("Detalle", new { id = id });
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> Rechazar(Guid id)
+        {
+            if (id == Guid.Empty)
+            {
+                return new HttpStatusCodeResult(400);
+            }
+
+            if (await _service.GetById(id) == null)
+            {
+                return HttpNotFound("La solicitud no existe.");
+            }
+
+            try
+            {
+                var resultado = await _service.Rechazar(id);
+
+                if (!resultado.IsValid)
+                {
+                    TempData["Error"] =
+                        resultado.Errors[0].ErrorMessage;
+
+                    return RedirectToAction("Detalle", new { id = id });
+                }
+
+                TempData["Exito"] =
+                    "La solicitud fue rechazada correctamente.";
+
+                return RedirectToAction("Detalle", new { id = id });
+            }
+            catch (Exception)
+            {
+                TempData["Error"] =
+                    "Ocurrió un error al rechazar la solicitud.";
+
+                return RedirectToAction("Detalle", new { id = id });
             }
         }
 

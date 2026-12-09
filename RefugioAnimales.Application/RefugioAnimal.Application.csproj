@@ -59,6 +59,12 @@
     <Compile Include="Features\Contratos\IMascotaService.cs" />
     <Compile Include="Features\Contratos\ISolicitudAdopcionRepository.cs" />
     <Compile Include="Features\Contratos\ISolicitudAdopcionService.cs" />
+    <Compile Include="Features\Donacion\DonacionDto.cs" />
+    <Compile Include="Features\Donacion\DonacionRequest.cs" />
+    <Compile Include="Features\Donacion\DonacionRequestValidator.cs" />
+    <Compile Include="Features\Donacion\DonacionService.cs" />
+    <Compile Include="Features\Contratos\IDonacionRepository.cs" />
+    <Compile Include="Features\Contratos\IDonacionService.cs" />
     <Compile Include="Features\HistorialCuidado\HistorialCuidadoDto.cs" />
     <Compile Include="Features\HistorialCuidado\HistorialCuidadoRequest.cs" />
     <Compile Include="Features\HistorialCuidado\HistorialCuidadoRequestValidator.cs" />

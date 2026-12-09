@@ -208,9 +208,11 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdoptantesController.cs" />
+    <Compile Include="Controllers\DonacionesController.cs" />
     <Compile Include="Controllers\HistorialCuidadoController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\MascotasController.cs" />
+    <Compile Include="Controllers\MiAdopcionController.cs" />
     <Compile Include="Controllers\SolicitudesAdopcionController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -229,12 +231,15 @@
     <Compile Include="Startup.cs" />
     <Compile Include="ViewModels\Adoptantes\AdoptanteFormModelBase.cs" />
     <Compile Include="ViewModels\Adoptantes\AdoptanteViewModel.cs" />
+    <Compile Include="ViewModels\Donacion\DonacionFormModelBase.cs" />
+    <Compile Include="ViewModels\Donacion\DonacionViewModel.cs" />
     <Compile Include="ViewModels\HistorialCuidado\CrearHistorialCuidadoFormModel.cs" />
     <Compile Include="ViewModels\HistorialCuidado\EditarHistorialCuidadoFormModel.cs" />
     <Compile Include="ViewModels\HistorialCuidado\HistorialCuidadoFormModelBase.cs" />
     <Compile Include="ViewModels\HistorialCuidado\HistorialCuidadoViewModel.cs" />
     <Compile Include="ViewModels\Mascota\MascotaFormModelBase.cs" />
     <Compile Include="ViewModels\Mascota\MascotaViewModel.cs" />
+    <Compile Include="ViewModels\SolicitudAdopcion\SolicitarAdopcionFormModel.cs" />
     <Compile Include="ViewModels\SolicitudAdopcion\SolicitudAdopcionFormModelBase.cs" />
     <Compile Include="ViewModels\SolicitudAdopcion\SolicitudAdopcionViewModel.cs" />
   </ItemGroup>
@@ -313,6 +318,15 @@
     <Content Include="Views\SolicitudesAdopcion\Eliminar.cshtml" />
     <Content Include="Views\Account\Registro.cshtml" />
     <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\MiAdopcion\Perfil.cshtml" />
+    <Content Include="Views\MiAdopcion\Solicitar.cshtml" />
+    <Content Include="Views\MiAdopcion\MisSolicitudes.cshtml" />
+    <Content Include="Views\Donaciones\Index.cshtml" />
+    <Content Include="Views\Donaciones\Crear.cshtml" />
+    <Content Include="Views\Donaciones\Editar.cshtml" />
+    <Content Include="Views\Donaciones\Detalle.cshtml" />
+    <Content Include="Views\Donaciones\Eliminar.cshtml" />
+    <Content Include="Views\Donaciones\_CamposDonacion.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

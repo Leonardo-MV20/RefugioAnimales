@@ -11,11 +11,14 @@ using RefugioAnimal.Application.Features.Adoptante;
 using RefugioAnimal.Application.Features.Adoptante.Contratos;
 using RefugioAnimal.Application.Features.SolicitudAdopcion;
 using RefugioAnimal.Application.Features.SolicitudAdopcion.Contratos;
+using RefugioAnimal.Application.Features.Donacion;
+using RefugioAnimal.Application.Features.Donacion.Contratos;
 using RefugioAnimal.Infrastructure.Data;
 using RefugioAnimal.Infrastructure.Persistence.Mascotas;
 using RefugioAnimal.Infrastructure.Persistence.HistorialCuidados;
 using RefugioAnimal.Infrastructure.Persistence.Adoptantes;
 using RefugioAnimal.Infrastructure.Persistence.SolicitudesAdopcion;
+using RefugioAnimal.Infrastructure.Persistence.Donacion;
 
 namespace RefugioAnimal.Web.App_Start
 {
@@ -79,6 +82,18 @@ namespace RefugioAnimal.Web.App_Start
 
             builder.RegisterType<SolicitudAdopcionRequestValidator>()
                 .As<IValidator<SolicitudAdopcionRequest>>()
+                .InstancePerRequest();
+
+            builder.RegisterType<DonacionRepository>()
+                .As<IDonacionRepository>()
+                .InstancePerRequest();
+
+            builder.RegisterType<DonacionService>()
+                .As<IDonacionService>()
+                .InstancePerRequest();
+
+            builder.RegisterType<DonacionRequestValidator>()
+                .As<IValidator<DonacionRequest>>()
                 .InstancePerRequest();
 
             var container = builder.Build();

@@ -1,5 +1,4 @@
-﻿
-@model RefugioAnimal.Web.ViewModels.SolicitudAdopcion.SolicitudAdopcionViewModel
+﻿@model RefugioAnimal.Web.ViewModels.SolicitudAdopcion.SolicitudAdopcionViewModel
 
 @{
     ViewBag.Title = "Detalle de la solicitud";
@@ -44,16 +43,49 @@
     </dd>
 </dl>
 
-<p>
-    @Html.ActionLink(
-        "Editar",
-        "Editar",
-        new { id = Model.Id },
-        new { @class = "btn btn-warning" })
+<div class="d-flex flex-wrap gap-2">
+
+    @if (Model.Estado == "Pendiente")
+    {
+        using (Html.BeginForm(
+            "Aprobar",
+            "SolicitudesAdopcion",
+            new { id = Model.Id },
+            FormMethod.Post,
+            null))
+        {
+            @Html.AntiForgeryToken()
+
+            <button type="submit" class="btn btn-success">
+                Aprobar
+            </button>
+        }
+
+        using (Html.BeginForm(
+            "Rechazar",
+            "SolicitudesAdopcion",
+            new { id = Model.Id },
+            FormMethod.Post,
+            null))
+        {
+            @Html.AntiForgeryToken()
+
+            <button type="submit" class="btn btn-danger">
+                Rechazar
+            </button>
+        }
+
+        @Html.ActionLink(
+                 "Editar",
+                 "Editar",
+                 new { id = Model.Id },
+                 new { @class = "btn btn-warning" })
+    }
 
     @Html.ActionLink(
-        "Volver",
-        "Index",
-        null,
-        new { @class = "btn btn-secondary" })
-</p>
+            "Volver",
+            "Index",
+            null,
+            new { @class = "btn btn-secondary" })
+
+</div>

@@ -8,6 +8,9 @@ namespace RefugioAnimal.Domain.Entities
     {
         public Guid Id { get; set; }
 
+        [StringLength(128)]
+        public string ApplicationUserId { get; set; }
+
         [Required]
         [StringLength(150)]
         public string NombreCompleto { get; set; }

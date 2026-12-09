@@ -38,6 +38,14 @@ namespace RefugioAnimal.Infrastructure.Persistence.Adoptantes
             return _mapper.Map<AdoptanteDto>(adoptante);
         }
 
+        public async Task<AdoptanteDto> GetByUserId(string userId)
+        {
+            var adoptante = await _context.Adoptantes
+                .FirstOrDefaultAsync(x => x.ApplicationUserId == userId);
+
+            return _mapper.Map<AdoptanteDto>(adoptante);
+        }
+
         public async Task Insert(AdoptanteRequest adoptante)
         {
             var entity = _mapper.Map<Domain.Entities.Adoptante>(adoptante);
@@ -53,6 +61,8 @@ namespace RefugioAnimal.Infrastructure.Persistence.Adoptantes
         {
             var entity = await _context.Adoptantes
                 .FirstOrDefaultAsync(x => x.Id == adoptante.Id);
+
+            adoptante.ApplicationUserId = entity.ApplicationUserId;
 
             _mapper.Map(adoptante, entity);
 

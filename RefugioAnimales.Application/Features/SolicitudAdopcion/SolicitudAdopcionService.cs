@@ -5,6 +5,7 @@ using RefugioAnimal.Application.Features.Mascota.Contratos;
 using RefugioAnimal.Application.Features.SolicitudAdopcion.Contratos;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace RefugioAnimal.Application.Features.SolicitudAdopcion
@@ -44,6 +45,18 @@ namespace RefugioAnimal.Application.Features.SolicitudAdopcion
                 return validationResult;
             }
 
+            if (solicitud.Estado == "Aprobada")
+            {
+                var validationResult = new ValidationResult();
+
+                validationResult.Errors.Add(
+                    new ValidationFailure(
+                        "",
+                        "No se puede eliminar una solicitud aprobada."));
+
+                return validationResult;
+            }
+
             await _repository.Delete(id);
 
             return new ValidationResult();
@@ -57,6 +70,12 @@ namespace RefugioAnimal.Application.Features.SolicitudAdopcion
         public async Task<SolicitudAdopcionDto> GetById(Guid id)
         {
             return await _repository.GetById(id);
+        }
+
+        public async Task<IEnumerable<SolicitudAdopcionDto>> GetByAdoptanteId(
+            Guid adoptanteId)
+        {
+            return await _repository.GetByAdoptanteId(adoptanteId);
         }
 
         public async Task<ValidationResult> Insert(
@@ -88,7 +107,10 @@ namespace RefugioAnimal.Application.Features.SolicitudAdopcion
                 return result;
             }
 
-            if (await _mascotaRepository.GetById(solicitud.MascotaId) == null)
+            var mascota =
+                await _mascotaRepository.GetById(solicitud.MascotaId);
+
+            if (mascota == null)
             {
                 result.Errors.Add(
                     new ValidationFailure(
@@ -98,13 +120,74 @@ namespace RefugioAnimal.Application.Features.SolicitudAdopcion
                 return result;
             }
 
-            if (isUpdate &&
-                await _repository.GetById(solicitud.Id) == null)
+            if (isUpdate)
+            {
+                var solicitudExistente =
+                    await _repository.GetById(solicitud.Id);
+
+                if (solicitudExistente == null)
+                {
+                    result.Errors.Add(
+                        new ValidationFailure(
+                            "Id",
+                            "La solicitud que intenta actualizar no existe."));
+
+                    return result;
+                }
+
+                if (solicitudExistente.Estado != "Pendiente")
+                {
+                    result.Errors.Add(
+                        new ValidationFailure(
+                            "",
+                            "Solo se pueden editar solicitudes pendientes."));
+
+                    return result;
+                }
+
+                if (solicitud.Estado != solicitudExistente.Estado)
+                {
+                    result.Errors.Add(
+                        new ValidationFailure(
+                            "Estado",
+                            "Utilice los botones Aprobar o Rechazar para cambiar el estado."));
+
+                    return result;
+                }
+            }
+
+            if (solicitud.Estado != "Pendiente")
             {
                 result.Errors.Add(
                     new ValidationFailure(
-                        "Id",
-                        "La solicitud que intenta actualizar no existe."));
+                        "Estado",
+                        "La solicitud debe estar en estado Pendiente."));
+
+                return result;
+            }
+
+            if (mascota.Estado != "Disponible" || !mascota.EstaActivo)
+            {
+                result.Errors.Add(
+                    new ValidationFailure(
+                        "MascotaId",
+                        "La mascota no está disponible para adopción."));
+
+                return result;
+            }
+
+            var solicitudes =
+                await _repository.GetByAdoptanteId(solicitud.AdoptanteId);
+
+            if (solicitudes.Any(s =>
+                s.MascotaId == solicitud.MascotaId &&
+                s.Estado == "Pendiente" &&
+                s.Id != solicitud.Id))
+            {
+                result.Errors.Add(
+                    new ValidationFailure(
+                        "",
+                        "Ya existe una solicitud pendiente para esta mascota y este adoptante."));
 
                 return result;
             }
@@ -114,6 +197,99 @@ namespace RefugioAnimal.Application.Features.SolicitudAdopcion
                     ? _repository.Update(solicitud)
                     : _repository.Insert(solicitud)
             );
+
+            return result;
+        }
+
+        public async Task<ValidationResult> Aprobar(Guid id)
+        {
+            var result = new ValidationResult();
+
+            var solicitud = await _repository.GetById(id);
+
+            if (solicitud == null)
+            {
+                result.Errors.Add(
+                    new ValidationFailure(
+                        "Id",
+                        "La solicitud de adopción no existe."));
+
+                return result;
+            }
+
+            if (solicitud.Estado != "Pendiente")
+            {
+                result.Errors.Add(
+                    new ValidationFailure(
+                        "",
+                        "Solo se pueden aprobar solicitudes pendientes."));
+
+                return result;
+            }
+
+            var mascota =
+                await _mascotaRepository.GetById(solicitud.MascotaId);
+
+            if (mascota == null ||
+                mascota.Estado != "Disponible" ||
+                !mascota.EstaActivo)
+            {
+                result.Errors.Add(
+                    new ValidationFailure(
+                        "MascotaId",
+                        "La mascota no está disponible para adopción."));
+
+                return result;
+            }
+
+            var aprobado = await _repository.Aprobar(id);
+
+            if (!aprobado)
+            {
+                result.Errors.Add(
+                    new ValidationFailure(
+                        "",
+                        "No fue posible aprobar la solicitud."));
+            }
+
+            return result;
+        }
+
+        public async Task<ValidationResult> Rechazar(Guid id)
+        {
+            var result = new ValidationResult();
+
+            var solicitud = await _repository.GetById(id);
+
+            if (solicitud == null)
+            {
+                result.Errors.Add(
+                    new ValidationFailure(
+                        "Id",
+                        "La solicitud de adopción no existe."));
+
+                return result;
+            }
+
+            if (solicitud.Estado != "Pendiente")
+            {
+                result.Errors.Add(
+                    new ValidationFailure(
+                        "",
+                        "Solo se pueden rechazar solicitudes pendientes."));
+
+                return result;
+            }
+
+            var rechazado = await _repository.Rechazar(id);
+
+            if (!rechazado)
+            {
+                result.Errors.Add(
+                    new ValidationFailure(
+                        "",
+                        "No fue posible rechazar la solicitud."));
+            }
 
             return result;
         }

@@ -1,0 +1,89 @@
+﻿@model IEnumerable<RefugioAnimal.Web.ViewModels.Donacion.DonacionViewModel>
+
+@{
+    ViewBag.Title = "Donaciones";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Donaciones</h2>
+
+    @Html.ActionLink(
+            "Registrar donación",
+            "Crear",
+            null,
+            new { @class = "btn btn-primary" })
+</div>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Adoptante</th>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Monto</th>
+            <th>Descripción</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Adoptante</td>
+
+                    <td>
+                        @item.Fecha.ToString("dd/MM/yyyy")
+                    </td>
+
+                    <td>@item.Tipo</td>
+
+                    <td>
+                        @if (item.Monto.HasValue)
+                        {
+                            <span>
+                                ₡@item.Monto.Value.ToString("N2")
+                            </span>
+                        }
+                        else
+                        {
+                            <span>No aplica</span>
+                        }
+                    </td>
+
+                    <td>@item.Descripcion</td>
+
+                    <td>
+                        @Html.ActionLink(
+                                 "Ver",
+                                 "Detalle",
+                                 new { id = item.Id },
+                                 new { @class = "btn btn-outline-primary btn-sm" })
+
+                        @Html.ActionLink(
+                                 "Editar",
+                                 "Editar",
+                                 new { id = item.Id },
+                                 new { @class = "btn btn-outline-secondary btn-sm" })
+
+                        @Html.ActionLink(
+                                 "Eliminar",
+                                 "Eliminar",
+                                 new { id = item.Id },
+                                 new { @class = "btn btn-outline-danger btn-sm" })
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted">
+                    No hay donaciones registradas.
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

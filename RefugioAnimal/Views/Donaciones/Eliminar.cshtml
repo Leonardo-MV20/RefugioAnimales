@@ -1,0 +1,77 @@
+﻿@model RefugioAnimal.Web.ViewModels.Donacion.DonacionViewModel
+
+@{
+    ViewBag.Title = "Eliminar donación";
+}
+
+<h2>Eliminar donación</h2>
+
+<div class="alert alert-warning">
+    ¿Está seguro de que desea eliminar esta donación?
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">
+        Adoptante
+    </dt>
+    <dd class="col-sm-9">
+        @Model.Adoptante
+    </dd>
+
+    <dt class="col-sm-3">
+        Fecha
+    </dt>
+    <dd class="col-sm-9">
+        @Model.Fecha.ToString("dd/MM/yyyy")
+    </dd>
+
+    <dt class="col-sm-3">
+        Tipo de donación
+    </dt>
+    <dd class="col-sm-9">
+        @Model.Tipo
+    </dd>
+
+    <dt class="col-sm-3">
+        Monto
+    </dt>
+    <dd class="col-sm-9">
+        @if (Model.Monto.HasValue)
+        {
+            <span>
+                ₡@Model.Monto.Value.ToString("N2")
+            </span>
+        }
+        else
+        {
+            <span>No aplica</span>
+        }
+    </dd>
+
+    <dt class="col-sm-3">
+        Descripción
+    </dt>
+    <dd class="col-sm-9">
+        @Model.Descripcion
+    </dd>
+</dl>
+
+@using (Html.BeginForm(
+    "ConfirmarEliminar",
+    "Donaciones",
+    FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(m => m.Id)
+
+    <button type="submit" class="btn btn-danger">
+        Eliminar
+    </button>
+
+    @Html.ActionLink(
+            "Cancelar",
+            "Index",
+            null,
+            new { @class = "btn btn-secondary" })
+}
