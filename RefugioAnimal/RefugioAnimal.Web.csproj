@@ -208,6 +208,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdoptantesController.cs" />
+    <Compile Include="Controllers\ArticulosInventarioController.cs" />
     <Compile Include="Controllers\DonacionesController.cs" />
     <Compile Include="Controllers\HistorialCuidadoController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -231,6 +232,8 @@
     <Compile Include="Startup.cs" />
     <Compile Include="ViewModels\Adoptantes\AdoptanteFormModelBase.cs" />
     <Compile Include="ViewModels\Adoptantes\AdoptanteViewModel.cs" />
+    <Compile Include="ViewModels\ArticuloInventario\ArticuloInventarioFormModelBase.cs" />
+    <Compile Include="ViewModels\ArticuloInventario\ArticuloInventarioViewModel.cs" />
     <Compile Include="ViewModels\Donacion\DonacionFormModelBase.cs" />
     <Compile Include="ViewModels\Donacion\DonacionViewModel.cs" />
     <Compile Include="ViewModels\HistorialCuidado\CrearHistorialCuidadoFormModel.cs" />
@@ -327,6 +330,12 @@
     <Content Include="Views\Donaciones\Detalle.cshtml" />
     <Content Include="Views\Donaciones\Eliminar.cshtml" />
     <Content Include="Views\Donaciones\_CamposDonacion.cshtml" />
+    <Content Include="Views\ArticulosInventario\_CamposArticuloInventario.cshtml" />
+    <Content Include="Views\ArticulosInventario\Crear.cshtml" />
+    <Content Include="Views\ArticulosInventario\Editar.cshtml" />
+    <Content Include="Views\ArticulosInventario\Index.cshtml" />
+    <Content Include="Views\ArticulosInventario\Detalle.cshtml" />
+    <Content Include="Views\ArticulosInventario\Eliminar.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

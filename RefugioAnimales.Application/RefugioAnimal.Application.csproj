@@ -51,8 +51,14 @@
     <Compile Include="Features\Adoptante\AdoptanteRequest.cs" />
     <Compile Include="Features\Adoptante\AdoptanteRequestValidator.cs" />
     <Compile Include="Features\Adoptante\AdoptanteService.cs" />
+    <Compile Include="Features\ArticuloInventario\ArticuloInventarioDto.cs" />
+    <Compile Include="Features\ArticuloInventario\ArticuloInventarioRequest.cs" />
+    <Compile Include="Features\ArticuloInventario\ArticuloInventarioRequestValidator.cs" />
+    <Compile Include="Features\ArticuloInventario\ArticuloInventarioService.cs" />
     <Compile Include="Features\Contratos\IAdoptanteRepository.cs" />
     <Compile Include="Features\Contratos\IAdoptanteService.cs" />
+    <Compile Include="Features\Contratos\IArticuloInventarioRepository.cs" />
+    <Compile Include="Features\Contratos\IArticuloInventarioService.cs" />
     <Compile Include="Features\Contratos\IHistorialCuidadoRepository.cs" />
     <Compile Include="Features\Contratos\IHistorialCuidadoService.cs" />
     <Compile Include="Features\Contratos\IMascotaRepository.cs" />

@@ -1,9 +1,10 @@
 ﻿using AutoMapper;
 using RefugioAnimal.Application.Features.Adoptante;
-using RefugioAnimal.Application.Features.Donacion;
 using RefugioAnimal.Application.Features.HistorialCuidado;
 using RefugioAnimal.Application.Features.Mascota;
 using RefugioAnimal.Application.Features.SolicitudAdopcion;
+using RefugioAnimal.Application.Features.Donacion;
+using RefugioAnimal.Application.Features.ArticuloInventario;
 using RefugioAnimal.Domain.Entities;
 
 namespace RefugioAnimal.Application.Mappings
@@ -54,6 +55,12 @@ namespace RefugioAnimal.Application.Mappings
             CreateMap<DonacionRequest, Donacion>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.Adoptante, opt => opt.Ignore());
+
+            CreateMap<ArticuloInventario, ArticuloInventarioDto>();
+
+            CreateMap<ArticuloInventarioRequest, ArticuloInventario>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.StockActual, opt => opt.Ignore());
         }
     }
 }

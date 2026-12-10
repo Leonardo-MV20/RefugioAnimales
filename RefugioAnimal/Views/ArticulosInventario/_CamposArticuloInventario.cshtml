@@ -1,0 +1,112 @@
+﻿@using System.Collections.Generic
+@using System.Web.Mvc
+
+@model RefugioAnimal.Web.ViewModels.ArticuloInventario.ArticuloInventarioFormModelBase
+
+<div class="mb-3">
+    @Html.LabelFor(
+            m => m.Nombre,
+            new { @class = "form-label" })
+
+    @Html.TextBoxFor(
+            m => m.Nombre,
+            new { @class = "form-control" })
+
+    @Html.ValidationMessageFor(
+            m => m.Nombre,
+            "",
+            new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(
+            m => m.Categoria,
+            new { @class = "form-label" })
+
+    @Html.DropDownListFor(
+            m => m.Categoria,
+            new List<SelectListItem>
+            {
+            new SelectListItem
+            {
+                Text = "Alimento",
+                Value = "Alimento"
+            },
+            new SelectListItem
+            {
+                Text = "Medicamento",
+                Value = "Medicamento"
+            },
+            new SelectListItem
+            {
+                Text = "Limpieza",
+                Value = "Limpieza"
+            },
+            new SelectListItem
+            {
+                Text = "Accesorio",
+                Value = "Accesorio"
+            },
+            new SelectListItem
+            {
+                Text = "Otro",
+                Value = "Otro"
+            }
+                    },
+            "-- Seleccione la categoría --",
+            new { @class = "form-select" })
+
+    @Html.ValidationMessageFor(
+            m => m.Categoria,
+            "",
+            new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(
+            m => m.UnidadMedida,
+            new { @class = "form-label" })
+
+    @Html.TextBoxFor(
+            m => m.UnidadMedida,
+            new { @class = "form-control" })
+
+    <small class="text-muted">
+        Por ejemplo: kg, unidad, bolsa, caja o litro.
+    </small>
+
+    @Html.ValidationMessageFor(
+            m => m.UnidadMedida,
+            "",
+            new { @class = "text-danger" })
+</div>
+
+<div class="mb-3">
+    @Html.LabelFor(
+            m => m.StockMinimo,
+            new { @class = "form-label" })
+
+    @Html.TextBoxFor(
+            m => m.StockMinimo,
+            "{0:0.##}",
+            new
+            {
+                @class = "form-control",
+                data_val = "false"
+            })
+
+    @Html.ValidationMessageFor(
+            m => m.StockMinimo,
+            "",
+            new { @class = "text-danger" })
+</div>
+
+<div class="form-check mb-3">
+    @Html.CheckBoxFor(
+            m => m.EstaActivo,
+            new { @class = "form-check-input" })
+
+    @Html.LabelFor(
+            m => m.EstaActivo,
+            new { @class = "form-check-label" })
+</div>

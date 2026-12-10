@@ -79,9 +79,14 @@
     <Compile Include="Migrations\202612090620070_AgregarDonaciones.Designer.cs">
       <DependentUpon>202612090620070_AgregarDonaciones.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202612100036390_AgregarArticulosInventario.cs" />
+    <Compile Include="Migrations\202612100036390_AgregarArticulosInventario.Designer.cs">
+      <DependentUpon>202612100036390_AgregarArticulosInventario.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Data\RefugioContext.cs" />
     <Compile Include="Persistence\Adoptantes\AdoptanteRepository.cs" />
+    <Compile Include="Persistence\ArticulosInventario\ArticuloInventarioRepository.cs" />
     <Compile Include="Persistence\Donacion\DonacionRepository.cs" />
     <Compile Include="Persistence\SolicitudesAdopcion\SolicitudAdopcionRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -123,6 +128,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202612090620070_AgregarDonaciones.resx">
       <DependentUpon>202612090620070_AgregarDonaciones.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202612100036390_AgregarArticulosInventario.resx">
+      <DependentUpon>202612100036390_AgregarArticulosInventario.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -91,6 +91,15 @@
                                      new { area = "" },
                                      new { @class = "nav-link" + activo("Donaciones") })
                         </li>
+
+                        <li class="nav-item">
+                            @Html.ActionLink(
+                                     "Inventario",
+                                     "Index",
+                                     "ArticulosInventario",
+                                     new { area = "" },
+                                     new { @class = "nav-link" + activo("ArticulosInventario") })
+                        </li>
                     }
 
                     @if (Request.IsAuthenticated &&

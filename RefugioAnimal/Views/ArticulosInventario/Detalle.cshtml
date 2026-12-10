@@ -1,0 +1,85 @@
+﻿@model RefugioAnimal.Web.ViewModels.ArticuloInventario.ArticuloInventarioViewModel
+
+@{
+    ViewBag.Title = "Detalle del artículo";
+}
+
+<h2>Detalle del artículo</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">
+        Nombre
+    </dt>
+    <dd class="col-sm-9">
+        @Model.Nombre
+    </dd>
+
+    <dt class="col-sm-3">
+        Categoría
+    </dt>
+    <dd class="col-sm-9">
+        @Model.Categoria
+    </dd>
+
+    <dt class="col-sm-3">
+        Unidad de medida
+    </dt>
+    <dd class="col-sm-9">
+        @Model.UnidadMedida
+    </dd>
+
+    <dt class="col-sm-3">
+        Stock actual
+    </dt>
+    <dd class="col-sm-9">
+        @Model.StockActual.ToString("0.##")
+    </dd>
+
+    <dt class="col-sm-3">
+        Stock mínimo
+    </dt>
+    <dd class="col-sm-9">
+        @Model.StockMinimo.ToString("0.##")
+    </dd>
+
+    <dt class="col-sm-3">
+        Estado
+    </dt>
+    <dd class="col-sm-9">
+        @if (Model.EstaActivo)
+        {
+            <span>Activo</span>
+        }
+        else
+        {
+            <span>Inactivo</span>
+        }
+    </dd>
+</dl>
+
+@if (Model.StockActual < Model.StockMinimo)
+{
+    <div class="alert alert-warning">
+        El artículo tiene existencias inferiores al stock mínimo.
+    </div>
+}
+
+<p>
+    @Html.ActionLink(
+            "Editar",
+            "Editar",
+            new { id = Model.Id },
+            new { @class = "btn btn-warning" })
+
+    @Html.ActionLink(
+            "Eliminar",
+            "Eliminar",
+            new { id = Model.Id },
+            new { @class = "btn btn-danger" })
+
+    @Html.ActionLink(
+            "Volver",
+            "Index",
+            null,
+            new { @class = "btn btn-secondary" })
+</p>
