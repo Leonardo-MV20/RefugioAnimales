@@ -48,6 +48,7 @@
     <Compile Include="Entities\Donacion.cs" />
     <Compile Include="Entities\HistorialCuidado.cs" />
     <Compile Include="Entities\Mascota.cs" />
+    <Compile Include="Entities\MovimientoInventario.cs" />
     <Compile Include="Entities\SolicitudAdopcion.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

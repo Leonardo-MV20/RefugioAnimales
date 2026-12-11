@@ -5,6 +5,7 @@ using RefugioAnimal.Application.Features.Mascota;
 using RefugioAnimal.Application.Features.SolicitudAdopcion;
 using RefugioAnimal.Application.Features.Donacion;
 using RefugioAnimal.Application.Features.ArticuloInventario;
+using RefugioAnimal.Application.Features.MovimientoInventario;
 using RefugioAnimal.Domain.Entities;
 
 namespace RefugioAnimal.Application.Mappings
@@ -60,7 +61,20 @@ namespace RefugioAnimal.Application.Mappings
 
             CreateMap<ArticuloInventarioRequest, ArticuloInventario>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
-                .ForMember(dest => dest.StockActual, opt => opt.Ignore());
+                .ForMember(dest => dest.StockActual, opt => opt.Ignore())
+                .ForMember(dest => dest.MovimientosInventario, opt => opt.Ignore());
+
+            CreateMap<MovimientoInventario, MovimientoInventarioDto>()
+                .ForMember(
+                    dest => dest.ArticuloInventario,
+                    opt => opt.MapFrom(src => src.ArticuloInventario.Nombre))
+                .ForMember(
+                    dest => dest.UnidadMedida,
+                    opt => opt.MapFrom(src => src.ArticuloInventario.UnidadMedida));
+
+            CreateMap<MovimientoInventarioRequest, MovimientoInventario>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.ArticuloInventario, opt => opt.Ignore());
         }
     }
 }

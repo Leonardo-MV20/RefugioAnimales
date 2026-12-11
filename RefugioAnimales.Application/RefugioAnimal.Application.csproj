@@ -63,6 +63,8 @@
     <Compile Include="Features\Contratos\IHistorialCuidadoService.cs" />
     <Compile Include="Features\Contratos\IMascotaRepository.cs" />
     <Compile Include="Features\Contratos\IMascotaService.cs" />
+    <Compile Include="Features\Contratos\IMovimientoInventarioRepository.cs" />
+    <Compile Include="Features\Contratos\IMovimientoInventarioService.cs" />
     <Compile Include="Features\Contratos\ISolicitudAdopcionRepository.cs" />
     <Compile Include="Features\Contratos\ISolicitudAdopcionService.cs" />
     <Compile Include="Features\Donacion\DonacionDto.cs" />
@@ -79,6 +81,10 @@
     <Compile Include="Features\Mascota\MascotaRequest.cs" />
     <Compile Include="Features\Mascota\MascotaRequestValidator.cs" />
     <Compile Include="Features\Mascota\MascotaService.cs" />
+    <Compile Include="Features\MovimientoInventario\MovimientoInventarioDto.cs" />
+    <Compile Include="Features\MovimientoInventario\MovimientoInventarioRequest.cs" />
+    <Compile Include="Features\MovimientoInventario\MovimientoInventarioRequestValidator.cs" />
+    <Compile Include="Features\MovimientoInventario\MovimientoInventarioService.cs" />
     <Compile Include="Features\SolicitudAdopcion\SolicitudAdopcionDto.cs" />
     <Compile Include="Features\SolicitudAdopcion\SolicitudAdopcionRequest.cs" />
     <Compile Include="Features\SolicitudAdopcion\SolicitudAdopcionRequestValidator.cs" />

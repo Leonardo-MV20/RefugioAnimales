@@ -1,16 +1,18 @@
 ﻿using AutoMapper;
 using RefugioAnimal.Application.Features.Adoptante;
+using RefugioAnimal.Application.Features.ArticuloInventario;
+using RefugioAnimal.Application.Features.Donacion;
 using RefugioAnimal.Application.Features.HistorialCuidado;
 using RefugioAnimal.Application.Features.Mascota;
+using RefugioAnimal.Application.Features.MovimientoInventario;
 using RefugioAnimal.Application.Features.SolicitudAdopcion;
-using RefugioAnimal.Application.Features.Donacion;
-using RefugioAnimal.Application.Features.ArticuloInventario;
+using RefugioAnimal.Web.ViewModels.MovimientoInventario;
 using RefugioAnimal.Web.ViewModels.Adoptante;
-using RefugioAnimal.Web.ViewModels.Mascota;
-using RefugioAnimal.Web.ViewModels.HistorialCuidado;
-using RefugioAnimal.Web.ViewModels.SolicitudAdopcion;
-using RefugioAnimal.Web.ViewModels.Donacion;
 using RefugioAnimal.Web.ViewModels.ArticuloInventario;
+using RefugioAnimal.Web.ViewModels.Donacion;
+using RefugioAnimal.Web.ViewModels.HistorialCuidado;
+using RefugioAnimal.Web.ViewModels.Mascota;
+using RefugioAnimal.Web.ViewModels.SolicitudAdopcion;
 
 namespace RefugioAnimal.Web.Mappings
 {
@@ -81,6 +83,11 @@ namespace RefugioAnimal.Web.Mappings
             CreateMap<EditarArticuloInventarioFormModel, ArticuloInventarioRequest>();
 
             CreateMap<CrearArticuloInventarioFormModel, ArticuloInventarioRequest>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore());
+
+            CreateMap<MovimientoInventarioDto, MovimientoInventarioViewModel>();
+
+            CreateMap<MovimientoInventarioFormModel, MovimientoInventarioRequest>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore());
         }
     }

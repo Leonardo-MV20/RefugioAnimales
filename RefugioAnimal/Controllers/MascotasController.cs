@@ -2,6 +2,7 @@
 using FluentValidation.Results;
 using RefugioAnimal.Application.Features.Mascota;
 using RefugioAnimal.Application.Features.Mascota.Contratos;
+using RefugioAnimal.Infrastructure.Logging;
 using RefugioAnimal.Web.ViewModels.Mascota;
 using System;
 using System.Collections.Generic;
@@ -100,8 +101,12 @@ namespace RefugioAnimal.Web.Controllers
                 TempData["Exito"] = "La mascota se creó correctamente.";
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
+
                 ModelState.AddModelError(string.Empty, "Ocurrió un error al crear la mascota.");
                 return View(model);
             }
@@ -160,8 +165,12 @@ namespace RefugioAnimal.Web.Controllers
                 TempData["Exito"] = "La mascota se actualizó correctamente.";
                 return RedirectToAction("Detalle", new { id = model.Id });
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
+
                 ModelState.AddModelError(string.Empty, "Ocurrió un error al actualizar la mascota.");
                 return View(model);
             }
@@ -209,12 +218,17 @@ namespace RefugioAnimal.Web.Controllers
                 TempData["Exito"] = "La mascota se eliminó correctamente.";
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
+
                 TempData["Error"] = "Ocurrió un error al eliminar la mascota.";
                 return RedirectToAction("Index");
             }
         }
+
         private void AgregarErrores(ValidationResult resultado)
         {
             foreach (var error in resultado.Errors)

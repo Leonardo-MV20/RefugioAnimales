@@ -55,6 +55,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="Logging\Loggers.cs" />
     <Compile Include="Migrations\202611012203206_CrearBaseInicial.cs" />
     <Compile Include="Migrations\202611012203206_CrearBaseInicial.Designer.cs">
       <DependentUpon>202611012203206_CrearBaseInicial.cs</DependentUpon>
@@ -83,11 +84,16 @@
     <Compile Include="Migrations\202612100036390_AgregarArticulosInventario.Designer.cs">
       <DependentUpon>202612100036390_AgregarArticulosInventario.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202612110035125_AgregarMovimientosInventario.cs" />
+    <Compile Include="Migrations\202612110035125_AgregarMovimientosInventario.Designer.cs">
+      <DependentUpon>202612110035125_AgregarMovimientosInventario.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Data\RefugioContext.cs" />
     <Compile Include="Persistence\Adoptantes\AdoptanteRepository.cs" />
     <Compile Include="Persistence\ArticulosInventario\ArticuloInventarioRepository.cs" />
     <Compile Include="Persistence\Donacion\DonacionRepository.cs" />
+    <Compile Include="Persistence\MovimientoInventario\MovimientoInventarioRepository.cs" />
     <Compile Include="Persistence\SolicitudesAdopcion\SolicitudAdopcionRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Persistence\HistorialCuidados\HistorialCuidadoRepository.cs" />
@@ -131,6 +137,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202612100036390_AgregarArticulosInventario.resx">
       <DependentUpon>202612100036390_AgregarArticulosInventario.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202612110035125_AgregarMovimientosInventario.resx">
+      <DependentUpon>202612110035125_AgregarMovimientosInventario.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

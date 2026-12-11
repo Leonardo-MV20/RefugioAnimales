@@ -18,7 +18,9 @@ namespace RefugioAnimal.Application.Features.SolicitudAdopcion
 
             RuleFor(x => x.FechaSolicitud)
                 .NotEmpty()
-                .WithMessage("La fecha de solicitud es obligatoria.");
+                .WithMessage("La fecha de solicitud es obligatoria.")
+                .Must(fecha => fecha.Date <= DateTime.Today)
+                .WithMessage("La fecha de solicitud no puede ser futura.");
 
             RuleFor(x => x.Estado)
                 .NotEmpty()

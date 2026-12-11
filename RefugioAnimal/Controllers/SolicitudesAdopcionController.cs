@@ -4,6 +4,7 @@ using RefugioAnimal.Application.Features.Adoptante.Contratos;
 using RefugioAnimal.Application.Features.Mascota.Contratos;
 using RefugioAnimal.Application.Features.SolicitudAdopcion;
 using RefugioAnimal.Application.Features.SolicitudAdopcion.Contratos;
+using RefugioAnimal.Infrastructure.Logging;
 using RefugioAnimal.Web.ViewModels.SolicitudAdopcion;
 using System;
 using System.Collections.Generic;
@@ -114,8 +115,12 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
+
                 TempData["Error"] =
                     "Ocurrió un error al registrar la solicitud.";
 
@@ -206,8 +211,11 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
                 TempData["Error"] =
                     "Ocurrió un error al actualizar la solicitud.";
 
@@ -269,8 +277,11 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
                 TempData["Error"] =
                     "Ocurrió un error al eliminar la solicitud.";
 
@@ -309,8 +320,11 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Detalle", new { id = id });
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
                 TempData["Error"] =
                     "Ocurrió un error al aprobar la solicitud.";
 
@@ -349,8 +363,11 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Detalle", new { id = id });
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
                 TempData["Error"] =
                     "Ocurrió un error al rechazar la solicitud.";
 

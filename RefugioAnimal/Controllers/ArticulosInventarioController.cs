@@ -2,6 +2,7 @@
 using FluentValidation.Results;
 using RefugioAnimal.Application.Features.ArticuloInventario;
 using RefugioAnimal.Application.Features.ArticuloInventario.Contratos;
+using RefugioAnimal.Infrastructure.Logging;
 using RefugioAnimal.Web.ViewModels.ArticuloInventario;
 using System;
 using System.Collections.Generic;
@@ -98,8 +99,11 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
                 TempData["Error"] =
                     "Ocurrió un error al registrar el artículo.";
 
@@ -174,8 +178,11 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
                 TempData["Error"] =
                     "Ocurrió un error al actualizar el artículo.";
 
@@ -235,8 +242,11 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
                 TempData["Error"] =
                     "Ocurrió un error al eliminar el artículo.";
 

@@ -214,7 +214,9 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\MascotasController.cs" />
     <Compile Include="Controllers\MiAdopcionController.cs" />
+    <Compile Include="Controllers\MovimientosInventarioController.cs" />
     <Compile Include="Controllers\SolicitudesAdopcionController.cs" />
+    <Compile Include="Filters\GlobalExceptionFilter.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -242,6 +244,8 @@
     <Compile Include="ViewModels\HistorialCuidado\HistorialCuidadoViewModel.cs" />
     <Compile Include="ViewModels\Mascota\MascotaFormModelBase.cs" />
     <Compile Include="ViewModels\Mascota\MascotaViewModel.cs" />
+    <Compile Include="ViewModels\MovimientosInventario\MovimientoInventarioFormModel.cs" />
+    <Compile Include="ViewModels\MovimientosInventario\MovimientoInventarioViewModel.cs" />
     <Compile Include="ViewModels\SolicitudAdopcion\SolicitarAdopcionFormModel.cs" />
     <Compile Include="ViewModels\SolicitudAdopcion\SolicitudAdopcionFormModelBase.cs" />
     <Compile Include="ViewModels\SolicitudAdopcion\SolicitudAdopcionViewModel.cs" />
@@ -336,6 +340,9 @@
     <Content Include="Views\ArticulosInventario\Index.cshtml" />
     <Content Include="Views\ArticulosInventario\Detalle.cshtml" />
     <Content Include="Views\ArticulosInventario\Eliminar.cshtml" />
+    <Content Include="Views\MovimientosInventario\Index.cshtml" />
+    <Content Include="Views\MovimientosInventario\Crear.cshtml" />
+    <Content Include="Views\MovimientosInventario\Detalle.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

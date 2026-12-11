@@ -65,6 +65,23 @@
 }
 
 <p>
+    @if (Model.EstaActivo)
+    {
+        @Html.ActionLink(
+                 "Registrar movimiento",
+                 "Crear",
+                 "MovimientosInventario",
+                 new { articuloId = Model.Id },
+                 new { @class = "btn btn-success" })
+    }
+
+    @Html.ActionLink(
+            "Ver movimientos",
+            "Index",
+            "MovimientosInventario",
+            new { articuloId = Model.Id },
+            new { @class = "btn btn-primary" })
+
     @Html.ActionLink(
             "Editar",
             "Editar",

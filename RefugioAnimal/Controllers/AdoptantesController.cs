@@ -2,6 +2,7 @@
 using FluentValidation.Results;
 using RefugioAnimal.Application.Features.Adoptante;
 using RefugioAnimal.Application.Features.Adoptante.Contratos;
+using RefugioAnimal.Infrastructure.Logging;
 using RefugioAnimal.Web.ViewModels.Adoptante;
 using System;
 using System.Collections.Generic;
@@ -88,8 +89,12 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
+
                 TempData["Error"] = "Ocurrió un error al registrar el adoptante.";
 
                 return View(model);
@@ -160,8 +165,12 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
+
                 TempData["Error"] = "Ocurrió un error al actualizar el adoptante.";
 
                 return View(model);
@@ -209,8 +218,12 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
+
                 TempData["Error"] = "Ocurrió un error al eliminar el adoptante.";
 
                 return RedirectToAction("Index");

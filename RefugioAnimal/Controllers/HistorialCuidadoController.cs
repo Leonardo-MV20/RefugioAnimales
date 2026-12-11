@@ -9,6 +9,7 @@ using System.Web.Mvc;
 
 namespace RefugioAnimal.Web.Controllers
 {
+    [Authorize(Roles = "Administrador")]
     public class HistorialCuidadoController : Controller
     {
         private readonly IHistorialCuidadoService _historialCuidadoService;
@@ -20,18 +21,15 @@ namespace RefugioAnimal.Web.Controllers
             _mapper = mapper;
         }
 
-        // GET: HistorialCuidado/Index?mascotaId=...
         public async Task<ActionResult> Index(Guid mascotaId)
         {
             var dtos = await _historialCuidadoService.GetByMascota(mascotaId);
             var viewModel = _mapper.Map<IEnumerable<HistorialCuidadoViewModel>>(dtos);
 
-            // Pasamos también el MascotaId a la vista por si se necesita para el botón de "Crear nuevo"
             ViewBag.MascotaId = mascotaId;
             return View(viewModel);
         }
 
-        // GET: HistorialCuidado/Crear?mascotaId=...
         [Authorize(Roles = "Administrador")]
         public ActionResult Crear(Guid mascotaId)
         {
@@ -39,7 +37,6 @@ namespace RefugioAnimal.Web.Controllers
             return View(model);
         }
 
-        // POST: HistorialCuidado/Crear
         [Authorize(Roles = "Administrador")]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -48,15 +45,12 @@ namespace RefugioAnimal.Web.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            // Mapeamos el ViewModel al Request que espera el servicio
             var request = _mapper.Map<HistorialCuidadoRequest>(model);
 
-            // Ejecutamos la inserción que ya incluye validaciones de negocio y de FluentValidation
             var validationResult = await _historialCuidadoService.Insert(request);
 
             if (!validationResult.IsValid)
             {
-                // Si el servicio o el validador devuelven errores, los inyectamos en el ModelState de MVC
                 foreach (var error in validationResult.Errors)
                 {
                     ModelState.AddModelError(error.PropertyName, error.ErrorMessage);

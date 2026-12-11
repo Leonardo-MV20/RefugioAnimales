@@ -1,23 +1,22 @@
-﻿
-@model RefugioAnimal.Web.ViewModels.Mascota.MascotaFormModelBase
+﻿@model RefugioAnimal.Web.ViewModels.Mascota.MascotaFormModelBase
 
 <div class="mb-3">
     @Html.LabelFor(m => m.Nombre, new { @class = "form-label" })
     @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control", maxlength = 100, autocomplete = "off" })
-    @Html.ValidationMessageFor(m => m.Nombre)
+    @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
 </div>
 
 <div class="row">
     <div class="col-md-6 mb-3">
         @Html.LabelFor(m => m.Especie, new { @class = "form-label" })
         @Html.TextBoxFor(m => m.Especie, new { @class = "form-control", maxlength = 50, autocomplete = "off" })
-        @Html.ValidationMessageFor(m => m.Especie)
+        @Html.ValidationMessageFor(m => m.Especie, "", new { @class = "text-danger" })
     </div>
 
     <div class="col-md-6 mb-3">
         @Html.LabelFor(m => m.Raza, new { @class = "form-label" })
         @Html.TextBoxFor(m => m.Raza, new { @class = "form-control", maxlength = 100, autocomplete = "off" })
-        @Html.ValidationMessageFor(m => m.Raza)
+        @Html.ValidationMessageFor(m => m.Raza, "", new { @class = "text-danger" })
     </div>
 </div>
 
@@ -25,23 +24,23 @@
     <div class="col-md-6 mb-3">
         @Html.LabelFor(m => m.EdadAproximada, new { @class = "form-label" })
         @Html.TextBoxFor(m => m.EdadAproximada, new { @class = "form-control", autocomplete = "off" })
-        @Html.ValidationMessageFor(m => m.EdadAproximada)
+        @Html.ValidationMessageFor(m => m.EdadAproximada, "", new { @class = "text-danger" })
     </div>
 
     <div class="col-md-6 mb-3">
         @Html.LabelFor(m => m.Sexo, new { @class = "form-label" })
 
         @Html.DropDownListFor(
-            m => m.Sexo,
-            new List<SelectListItem>
-            {
+                 m => m.Sexo,
+                 new List<SelectListItem>
+                 {
                 new SelectListItem { Text = "Macho", Value = "Macho" },
                 new SelectListItem { Text = "Hembra", Value = "Hembra" }
-            },
-            "-- Seleccione el sexo --",
-            new { @class = "form-select" })
+                     },
+                 "-- Seleccione el sexo --",
+                 new { @class = "form-select" })
 
-        @Html.ValidationMessageFor(m => m.Sexo)
+        @Html.ValidationMessageFor(m => m.Sexo, "", new { @class = "text-danger" })
     </div>
 </div>
 
@@ -50,34 +49,34 @@
         @Html.LabelFor(m => m.Estado, new { @class = "form-label" })
 
         @Html.DropDownListFor(
-            m => m.Estado,
-            new List<SelectListItem>
-            {
+                 m => m.Estado,
+                 new List<SelectListItem>
+                 {
                 new SelectListItem { Text = "Disponible", Value = "Disponible" },
                 new SelectListItem { Text = "En tratamiento", Value = "En tratamiento" },
                 new SelectListItem { Text = "En proceso de adopción", Value = "En proceso de adopción" },
                 new SelectListItem { Text = "Adoptada", Value = "Adoptada" }
-            },
-            "-- Seleccione el estado --",
-            new { @class = "form-select" })
+                     },
+                 "-- Seleccione el estado --",
+                 new { @class = "form-select" })
 
-        @Html.ValidationMessageFor(m => m.Estado)
+        @Html.ValidationMessageFor(m => m.Estado, "", new { @class = "text-danger" })
     </div>
 
     <div class="col-md-6 mb-3">
         @Html.LabelFor(m => m.FechaIngreso, new { @class = "form-label" })
         @Html.TextBoxFor(
-            m => m.FechaIngreso,
-            "{0:yyyy-MM-dd}",
-            new { @class = "form-control", type = "date" })
-        @Html.ValidationMessageFor(m => m.FechaIngreso)
+                 m => m.FechaIngreso,
+                 "{0:yyyy-MM-dd}",
+                 new { @class = "form-control", type = "date" })
+        @Html.ValidationMessageFor(m => m.FechaIngreso, "", new { @class = "text-danger" })
     </div>
 </div>
 
 <div class="mb-3">
     @Html.LabelFor(m => m.Descripcion, new { @class = "form-label" })
     @Html.TextAreaFor(m => m.Descripcion, new { @class = "form-control", maxlength = 500, rows = 4 })
-    @Html.ValidationMessageFor(m => m.Descripcion)
+    @Html.ValidationMessageFor(m => m.Descripcion, "", new { @class = "text-danger" })
 </div>
 
 <div class="form-check form-switch mb-4">

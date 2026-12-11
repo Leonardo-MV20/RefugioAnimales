@@ -15,6 +15,8 @@ using RefugioAnimal.Application.Features.Donacion;
 using RefugioAnimal.Application.Features.Donacion.Contratos;
 using RefugioAnimal.Application.Features.ArticuloInventario;
 using RefugioAnimal.Application.Features.ArticuloInventario.Contratos;
+using RefugioAnimal.Application.Features.MovimientoInventario;
+using RefugioAnimal.Application.Features.MovimientoInventario.Contratos;
 using RefugioAnimal.Infrastructure.Data;
 using RefugioAnimal.Infrastructure.Persistence.Mascotas;
 using RefugioAnimal.Infrastructure.Persistence.HistorialCuidados;
@@ -22,6 +24,7 @@ using RefugioAnimal.Infrastructure.Persistence.Adoptantes;
 using RefugioAnimal.Infrastructure.Persistence.SolicitudesAdopcion;
 using RefugioAnimal.Infrastructure.Persistence.Donacion;
 using RefugioAnimal.Infrastructure.Persistence.ArticulosInventario;
+using RefugioAnimal.Infrastructure.Persistence.MovimientosInventario;
 
 namespace RefugioAnimal.Web.App_Start
 {
@@ -109,6 +112,18 @@ namespace RefugioAnimal.Web.App_Start
 
             builder.RegisterType<ArticuloInventarioRequestValidator>()
                 .As<IValidator<ArticuloInventarioRequest>>()
+                .InstancePerRequest();
+
+            builder.RegisterType<MovimientoInventarioRepository>()
+                .As<IMovimientoInventarioRepository>()
+                .InstancePerRequest();
+
+            builder.RegisterType<MovimientoInventarioService>()
+                .As<IMovimientoInventarioService>()
+                .InstancePerRequest();
+
+            builder.RegisterType<MovimientoInventarioRequestValidator>()
+                .As<IValidator<MovimientoInventarioRequest>>()
                 .InstancePerRequest();
 
             var container = builder.Build();

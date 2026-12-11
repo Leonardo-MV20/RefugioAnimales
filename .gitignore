@@ -18,6 +18,7 @@ packages/
 
 # Logs
 *.log
+**/App_Data/Logs/
 
 # Test results
 TestResults/

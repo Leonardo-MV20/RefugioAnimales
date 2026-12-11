@@ -1,5 +1,4 @@
-﻿
-@model RefugioAnimal.Web.ViewModels.Mascota.CrearMascotaFormModel
+﻿@model RefugioAnimal.Web.ViewModels.Mascota.CrearMascotaFormModel
 
 @{
     ViewBag.Title = "Nueva mascota";
@@ -14,7 +13,7 @@
         @using (Html.BeginForm("Crear", "Mascotas", FormMethod.Post))
         {
             @Html.AntiForgeryToken()
-            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
             @Html.Partial("_CamposMascota", Model)
 

@@ -1,8 +1,10 @@
 ﻿using FluentValidation;
 using FluentValidation.Results;
 using RefugioAnimal.Application.Features.ArticuloInventario.Contratos;
+using RefugioAnimal.Application.Features.MovimientoInventario.Contratos;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace RefugioAnimal.Application.Features.ArticuloInventario
@@ -10,13 +12,16 @@ namespace RefugioAnimal.Application.Features.ArticuloInventario
     public class ArticuloInventarioService : IArticuloInventarioService
     {
         private readonly IArticuloInventarioRepository _repository;
+        private readonly IMovimientoInventarioRepository _movimientoRepository;
         private readonly IValidator<ArticuloInventarioRequest> _validator;
 
         public ArticuloInventarioService(
             IArticuloInventarioRepository repository,
+            IMovimientoInventarioRepository movimientoRepository,
             IValidator<ArticuloInventarioRequest> validator)
         {
             _repository = repository;
+            _movimientoRepository = movimientoRepository;
             _validator = validator;
         }
 
@@ -44,6 +49,21 @@ namespace RefugioAnimal.Application.Features.ArticuloInventario
                     new ValidationFailure(
                         "",
                         "No se puede eliminar un artículo que tiene existencias."));
+
+                return validationResult;
+            }
+
+            var movimientos =
+                await _movimientoRepository.GetByArticuloId(id);
+
+            if (movimientos.Any())
+            {
+                var validationResult = new ValidationResult();
+
+                validationResult.Errors.Add(
+                    new ValidationFailure(
+                        "",
+                        "No se puede eliminar un artículo que tiene movimientos registrados."));
 
                 return validationResult;
             }
@@ -92,15 +112,36 @@ namespace RefugioAnimal.Application.Features.ArticuloInventario
                 return result;
             }
 
-            if (isUpdate &&
-                await _repository.GetById(articulo.Id) == null)
+            if (isUpdate)
             {
-                result.Errors.Add(
-                    new ValidationFailure(
-                        "Id",
-                        "El artículo que intenta actualizar no existe."));
+                var articuloExistente =
+                    await _repository.GetById(articulo.Id);
 
-                return result;
+                if (articuloExistente == null)
+                {
+                    result.Errors.Add(
+                        new ValidationFailure(
+                            "Id",
+                            "El artículo que intenta actualizar no existe."));
+
+                    return result;
+                }
+
+                if (articulo.UnidadMedida != articuloExistente.UnidadMedida)
+                {
+                    var movimientos =
+                        await _movimientoRepository.GetByArticuloId(articulo.Id);
+
+                    if (movimientos.Any())
+                    {
+                        result.Errors.Add(
+                            new ValidationFailure(
+                                "UnidadMedida",
+                                "No se puede cambiar la unidad de medida de un artículo que tiene movimientos registrados."));
+
+                        return result;
+                    }
+                }
             }
 
             await (

@@ -3,12 +3,14 @@ using FluentValidation.Results;
 using RefugioAnimal.Application.Features.Adoptante.Contratos;
 using RefugioAnimal.Application.Features.Donacion;
 using RefugioAnimal.Application.Features.Donacion.Contratos;
+using RefugioAnimal.Infrastructure.Logging;
 using RefugioAnimal.Web.ViewModels.Donacion;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Mvc;
+
 
 namespace RefugioAnimal.Web.Controllers
 {
@@ -109,8 +111,11 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
                 TempData["Error"] =
                     "Ocurrió un error al registrar la donación.";
 
@@ -193,8 +198,11 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
                 TempData["Error"] =
                     "Ocurrió un error al actualizar la donación.";
 
@@ -248,8 +256,11 @@ namespace RefugioAnimal.Web.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.Error(
+                    Server.MapPath("~/App_Data/Logs"),
+                    ex);
                 TempData["Error"] =
                     "Ocurrió un error al eliminar la donación.";
 

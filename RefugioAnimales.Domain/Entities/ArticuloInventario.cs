@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace RefugioAnimal.Domain.Entities
@@ -24,5 +25,7 @@ namespace RefugioAnimal.Domain.Entities
         public decimal StockMinimo { get; set; }
 
         public bool EstaActivo { get; set; }
+
+        public virtual ICollection<MovimientoInventario> MovimientosInventario { get; set; }
     }
 }

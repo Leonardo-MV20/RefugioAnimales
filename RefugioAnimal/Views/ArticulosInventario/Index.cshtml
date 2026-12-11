@@ -7,11 +7,20 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2>Inventario</h2>
 
-    @Html.ActionLink(
-        "Registrar artículo",
-        "Crear",
-        null,
-        new { @class = "btn btn-primary" })
+    <div>
+        @Html.ActionLink(
+                 "Ver movimientos",
+                 "Index",
+                 "MovimientosInventario",
+                 null,
+                 new { @class = "btn btn-outline-primary" })
+
+        @Html.ActionLink(
+                 "Registrar artículo",
+                 "Crear",
+                 null,
+                 new { @class = "btn btn-primary" })
+    </div>
 </div>
 
 <table class="table table-striped table-hover">
@@ -71,22 +80,22 @@
 
                     <td>
                         @Html.ActionLink(
-                            "Ver",
-                            "Detalle",
-                            new { id = item.Id },
-                            new { @class = "btn btn-outline-primary btn-sm" })
+                                 "Ver",
+                                 "Detalle",
+                                 new { id = item.Id },
+                                 new { @class = "btn btn-outline-primary btn-sm" })
 
                         @Html.ActionLink(
-                            "Editar",
-                            "Editar",
-                            new { id = item.Id },
-                            new { @class = "btn btn-outline-secondary btn-sm" })
+                                 "Editar",
+                                 "Editar",
+                                 new { id = item.Id },
+                                 new { @class = "btn btn-outline-secondary btn-sm" })
 
                         @Html.ActionLink(
-                            "Eliminar",
-                            "Eliminar",
-                            new { id = item.Id },
-                            new { @class = "btn btn-outline-danger btn-sm" })
+                                 "Eliminar",
+                                 "Eliminar",
+                                 new { id = item.Id },
+                                 new { @class = "btn btn-outline-danger btn-sm" })
                     </td>
                 </tr>
             }
